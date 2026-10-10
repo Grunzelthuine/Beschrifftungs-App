@@ -10,86 +10,282 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Verteiler-Beschriftung</title>
 <style>
-:root{--pri:#0b4f8a;--pri2:#0e6ab8;--bg:#f3f5f8;--card:#fff;--line:#d5dbe3;--txt:#1b2430;--mut:#66748a;--red:#c62828;--grn:#2e7d32;}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
-body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-header.top{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;gap:8px;align-items:center}
-header.top select{flex:1;min-width:0;font-size:16px;padding:8px;border-radius:8px;border:0}
-button,.btn{font:inherit;border:0;border-radius:8px;padding:9px 13px;background:var(--pri);color:#fff;cursor:pointer}
-button.sec{background:#e6ebf2;color:var(--txt)}
-button.danger{background:#fde8e8;color:var(--red)}
-button.sm{padding:5px 9px;font-size:13px}
-header.top button{background:rgba(255,255,255,.18);white-space:nowrap;padding:9px 10px}
-input,select,textarea{font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--txt);min-width:0}
-input[type=checkbox]{width:20px;height:20px;padding:0}
-main{padding:10px;max-width:900px;margin:0 auto}
-.tab{display:none}.tab.on{display:block}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
-nav.tabs button{flex:1;background:none;color:var(--mut);border-radius:0;padding:13px 4px;font-weight:600}
-nav.tabs button.on{color:var(--pri);box-shadow:inset 0 3px 0 var(--pri)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px}
-.rowhead{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.rowhead input.rn{flex:1;min-width:120px;font-weight:700}
-.rowhead .te{width:64px;text-align:center}
-.used{font-size:13px;color:var(--mut)}.used.over{color:var(--red);font-weight:700}
-.item{border:1px solid var(--line);border-left:5px solid #90a4ae;border-radius:10px;padding:8px;margin-top:8px;background:#fbfcfe}
-.item.k-fuse{border-left-color:#0e6ab8}.item.k-fi{border-left-color:#e08a00}.item.k-device{border-left-color:#2e7d32}.item.k-empty{border-left-color:#bbb}
-.ihead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.badge{background:var(--pri);color:#fff;border-radius:6px;padding:2px 8px;font-weight:700;min-width:44px;text-align:center}
-.item.k-fi .badge{background:#e08a00}.item.k-device .badge{background:#2e7d32}.item.k-empty .badge{background:#999}
-.tname{flex:1;color:var(--mut);font-size:13px}
-.ilines{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
-.ilines.one{grid-template-columns:1fr}
-.ilines input{width:100%}
-details.more{margin-top:6px;font-size:14px}
-details.more summary{color:var(--mut);cursor:pointer}
-.grid2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
-.addbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
-.addbar select{flex:1;min-width:140px}
-.addbar input[type=number]{width:60px}
+:root{
+  --pri:#0b4f8a;--pri2:#0e6ab8;--pri-d:#083a66;--pri-50:#eaf2fb;--pri-100:#d4e5f7;
+  --bg:#eef2f6;--card:#fff;--line:#dde3ea;--line2:#edf1f5;--txt:#15202b;--mut:#63738a;
+  --red:#c62828;--red-50:#fdeeee;--grn:#2e7d32;--amb:#e08a00;
+  --r:16px;--r-sm:10px;
+  --sh:0 1px 2px rgba(16,24,40,.05),0 2px 6px rgba(16,24,40,.06);
+  --sh2:0 12px 32px rgba(16,24,40,.16);
+  --navh:66px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+body[data-view=project]{padding-bottom:calc(var(--navh) + 24px + env(safe-area-inset-bottom))}
+.view{display:none}
+body[data-view=home] #v-home,body[data-view=archive] #v-archive,body[data-view=project] #v-project{display:block}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:16px;margin:0}
 .muted{color:var(--mut);font-size:13px}
-h2{font-size:17px;margin:4px 0 8px}
-.list button{display:block;width:100%;text-align:left;margin-bottom:6px}
-.prevrow{margin-bottom:14px}
-.prevscroll{overflow-x:auto;background:#dfe5ec;padding:8px;border-radius:8px;-webkit-overflow-scrolling:touch}
-.prevscroll canvas{display:block;box-shadow:0 1px 4px rgba(0,0,0,.3);background:#fff}
-.prevlab{font-size:13px;color:var(--mut);margin:0 0 4px}
-dialog{border:0;border-radius:14px;padding:0;width:min(560px,94vw);max-height:88vh;box-shadow:0 8px 40px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-.dlg{padding:14px;overflow:auto;max-height:88vh}
-.dlg h3{margin:0 0 10px}
-.dlgbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
-.trow{display:grid;grid-template-columns:1fr 62px 90px 50px 34px;gap:4px;margin-bottom:6px;align-items:center}
-.trow input,.trow select{width:100%;padding:6px}
-.banner{position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));background:#222;color:#fff;padding:10px 12px;border-radius:10px;z-index:50;display:none;align-items:center;gap:10px}
-.banner.on{display:flex}.banner span{flex:1}
-label.f{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));background:#222;color:#fff;padding:9px 14px;border-radius:20px;z-index:60;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
-.toast.on{opacity:1}
+code{background:var(--line2);padding:1px 5px;border-radius:5px;font-size:12px}
+
+/* ---------- Buttons & Eingaben ---------- */
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:11px 16px;background:var(--pri);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,transform .05s,box-shadow .15s;line-height:1.2}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.5;cursor:default}
+button:hover:not(:disabled){background:var(--pri2)}
+button.sec{background:var(--pri-50);color:var(--pri)}
+button.sec:hover:not(:disabled){background:var(--pri-100)}
+button.ghost{background:transparent;color:var(--mut)}
+button.ghost:hover:not(:disabled){background:var(--line2);color:var(--txt)}
+button.danger{background:var(--red-50);color:var(--red)}
+button.danger:hover:not(:disabled){background:#fbdcdc}
+button.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+button.icon{padding:0;width:36px;height:36px;border-radius:10px;background:transparent;color:var(--mut)}
+button.icon:hover:not(:disabled){background:var(--line2);color:var(--txt)}
+button.icon.del:hover:not(:disabled){background:var(--red-50);color:var(--red)}
+button.icon svg.i{width:18px;height:18px}
+button.block{width:100%}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--txt);min-width:0;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri2);box-shadow:0 0 0 3px rgba(14,106,184,.15)}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2363738a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px}
+input[type=checkbox]{width:22px;height:22px;padding:0;accent-color:var(--pri)}
+input[type=range]{padding:0;accent-color:var(--pri);border:0}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--mut)}
+label.f.row{flex-direction:row;align-items:center;gap:10px;font-size:14px;color:var(--txt);font-weight:500}
+.grid2{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
+.grid2>label.f{flex:1;min-width:130px}
+
+/* ---------- Karten ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.sect{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:26px 4px 10px}
+
+/* ---------- Startseite ---------- */
+.hero{background:radial-gradient(120% 140% at 100% 0%,#1f86d6 0%,var(--pri2) 35%,var(--pri) 70%,var(--pri-d) 100%);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 34px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.hero h1{font-size:28px;line-height:1.15;margin:6px 0 6px;letter-spacing:-.02em}
+.hero p{margin:0;opacity:.82;font-size:14.5px;max-width:460px}
+.strip{display:flex;margin-top:22px;background:#fff;color:#111;border:1.5px solid #111;border-radius:3px;width:max-content;max-width:100%;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:rotate(-1.2deg);font-family:"Calibri","Carlito","Segoe UI",Arial,sans-serif}
+.strip>div{width:52px;height:64px;border-left:1px solid #111;display:flex;flex-direction:column;align-items:center;font-size:10px;line-height:1.15;padding-top:4px;flex:none}
+.strip>div:first-child{border-left:0}
+.strip>div b{font-size:10.5px;padding-bottom:3px;border-bottom:1px solid #111;width:80%;text-align:center;margin-bottom:4px}
+.strip>div.w4{width:150px}
+.strip>div.w4 b{border:0;margin:0}
+.strip .fi{background:#fff7e8}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-22px;position:relative}
+.tile{flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:18px;border-radius:var(--r);background:var(--card);color:var(--txt);border:1px solid var(--line);box-shadow:var(--sh2);min-height:136px}
+.tile:hover:not(:disabled){background:#fff;box-shadow:0 16px 40px rgba(16,24,40,.2)}
+.tile .ti{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--pri-50);color:var(--pri);margin-bottom:auto}
+.tile .ti svg.i{width:24px;height:24px}
+.tile b{font-size:16.5px;margin-top:14px;letter-spacing:-.01em}
+.tile span{font-size:13px;color:var(--mut);font-weight:500}
+.tile.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tile.pri:hover:not(:disabled){background:var(--pri2)}
+.tile.pri .ti{background:rgba(255,255,255,.16);color:#fff}
+.tile.pri span{color:rgba(255,255,255,.78)}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.mrow{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;background:none;color:var(--txt);border-radius:0;font-weight:500;text-align:left;justify-content:flex-start}
+.mrow+.mrow{border-top:1px solid var(--line2)}
+.mrow:hover:not(:disabled){background:#f7f9fb}
+.mrow .mi{width:36px;height:36px;border-radius:10px;background:var(--line2);color:var(--pri);display:grid;place-items:center;flex:none}
+.mrow .mt{flex:1;display:flex;flex-direction:column}
+.mrow .mt small{color:var(--mut);font-size:12.5px;font-weight:400}
+.mrow .cnt{color:var(--mut);font-size:13px;font-weight:600;background:var(--line2);padding:2px 9px;border-radius:20px}
+.mrow>svg.i:last-child{color:#a3afbf}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;margin:22px 0 4px}
+
+/* ---------- Projektliste ---------- */
+.plist{display:flex;flex-direction:column;gap:10px}
+.prow{display:flex;align-items:center;gap:14px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.prow:hover{border-color:#c5d3e3;box-shadow:0 6px 18px rgba(16,24,40,.09)}
+.pthumb{width:48px;height:48px;border-radius:12px;background:var(--pri-50);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 9px;flex:none}
+.pthumb i{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--pri2) var(--u),#c3d4e6 var(--u))}
+.pinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pinfo b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinfo span{font-size:13px;color:var(--mut)}
+.pdate{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.pinfo .pdm{display:none;font-size:12px}
+.pacts{display:flex;gap:2px}
+.empty{text-align:center;padding:40px 20px;color:var(--mut)}
+.empty .ei{width:64px;height:64px;border-radius:20px;background:var(--pri-50);color:var(--pri);display:grid;place-items:center;margin:0 auto 14px}
+.empty .ei svg.i{width:30px;height:30px}
+.empty b{display:block;color:var(--txt);font-size:16px;margin-bottom:4px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;position:relative}
+.search svg.i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut);width:18px;height:18px}
+.search input{width:100%;padding-left:40px}
+.seg{display:inline-flex;background:var(--line2);border-radius:12px;padding:3px;gap:2px}
+.seg button{background:transparent;color:var(--mut);padding:8px 13px;font-size:13.5px;border-radius:9px}
+.seg button:hover:not(:disabled){background:rgba(255,255,255,.6);color:var(--txt)}
+.seg button.on{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+
+/* ---------- App-Leiste ---------- */
+.appbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.appbar .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.appbar .back{width:40px;height:40px;border-radius:12px;padding:0;background:var(--line2);color:var(--txt)}
+.appbar .back:hover:not(:disabled){background:var(--line)}
+.appbar .tt{flex:1;min-width:0}
+.appbar .tt b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.appbar .tt span{font-size:12.5px;color:var(--mut)}
+
+/* ---------- Tabs unten ---------- */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:none;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:20;justify-content:center;gap:4px}
+body[data-view=project] nav.tabs{display:flex}
+nav.tabs button{flex:1;max-width:160px;background:none;color:var(--mut);border-radius:12px;padding:6px 4px;font-size:11.5px;font-weight:600;flex-direction:column;gap:3px}
+nav.tabs button:hover:not(:disabled){background:var(--line2)}
+nav.tabs button svg.i{width:22px;height:22px}
+nav.tabs button.on{color:var(--pri)}
+nav.tabs button.on svg.i{background:var(--pri-50);border-radius:20px;padding:2px 14px;width:52px;box-sizing:content-box;margin:0 -14px}
+.tab{display:none}.tab.on{display:block}
+
+/* ---------- Editor ---------- */
+.rowhead{display:flex;gap:8px;align-items:center}
+.rowhead input.rn{flex:1;min-width:0;font-weight:700;font-size:17px;border-color:transparent;background:transparent;padding:6px 8px;margin-left:-8px}
+.rowhead input.rn:hover{border-color:var(--line)}
+.rowhead input.rn:focus{background:#fff;border-color:var(--pri2)}
+.tebox{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.tebox input.te{width:58px;border:0;text-align:center;padding:8px 4px;border-radius:0;font-weight:700}
+.tebox input.te:focus{box-shadow:none}
+.tebox span{font-size:12px;font-weight:700;color:var(--mut);padding:0 10px 0 2px}
+.rowtools{display:flex;gap:2px;flex:none}
+.usage{display:flex;align-items:center;gap:10px;margin:10px 0 2px}
+.bar{flex:1;height:6px;border-radius:4px;background:var(--line2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri2),#3a96e0);border-radius:4px;transition:width .2s}
+.bar.over i{background:var(--red)}
+.used{font-size:12.5px;color:var(--mut);white-space:nowrap;font-weight:500}
+.used.over{color:var(--red);font-weight:700}
+.item{border:1px solid var(--line);border-left:4px solid #90a4ae;border-radius:12px;padding:10px 10px 10px 12px;margin-top:10px;background:#fbfcfd}
+.item.k-fuse{border-left-color:var(--pri2)}.item.k-fi{border-left-color:var(--amb);background:#fffcf6}.item.k-device{border-left-color:var(--grn)}.item.k-empty{border-left-color:#bbb}
+.ihead{display:flex;align-items:center;gap:8px}
+.badge{background:var(--pri);color:#fff;border-radius:8px;padding:3px 9px;font-weight:700;font-size:13.5px;min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+.item.k-fi .badge{background:var(--amb)}.item.k-device .badge{background:var(--grn)}.item.k-empty .badge{background:#9aa5b1}
+.tname{flex:1;min-width:0;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iacts{display:flex;gap:0;flex:none}
+.iacts button.icon{width:32px;height:32px}
+.ilines{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.ilines.one{grid-template-columns:1fr}
+.ilines input{width:100%;padding:8px 10px}
+details.more{margin-top:8px;font-size:14px}
+details.more summary{color:var(--mut);cursor:pointer;font-size:12.5px;font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:4px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary svg.i{width:15px;height:15px;transition:transform .2s}
+details.more[open] summary svg.i{transform:rotate(180deg)}
+details.more .grid2{margin-top:6px}
+details.more .grid2>label.f{flex:none;min-width:0}
+.addzone{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.addbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.addbar+.addbar,.addbar+details,details+.addbar{margin-top:8px}
+.addbar select{flex:1;min-width:150px}
+.addbar input[type=number]{width:64px;text-align:center}
+.endbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:4px}
+.endbar button{padding:14px;border:1.5px dashed #b9c8d8;background:transparent;color:var(--pri)}
+.endbar button:hover:not(:disabled){background:var(--pri-50);border-color:var(--pri2)}
+.endbar button.main{background:var(--pri);color:#fff;border:1.5px solid var(--pri)}
+.endbar button.main:hover:not(:disabled){background:var(--pri2)}
+
+/* ---------- Vorschau ---------- */
+.prevrow{margin-bottom:16px}
+.prevscroll{overflow-x:auto;background:repeating-linear-gradient(45deg,#e4e9ef 0 8px,#e9edf2 8px 16px);padding:12px;border-radius:12px;-webkit-overflow-scrolling:touch}
+.prevscroll canvas{display:block;box-shadow:0 2px 8px rgba(0,0,0,.2);background:#fff}
+.prevlab{font-size:13px;color:var(--mut);margin:0 0 6px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.prevlab b{color:var(--txt);font-size:14px}
+
+/* ---------- Export ---------- */
+.xcard{padding:0;overflow:hidden}
+.xhead{display:flex;gap:14px;align-items:center;padding:16px}
+.xi{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none}
+.xi svg.i{width:24px;height:24px}
+.xi.c1{background:#fdecec;color:#c62828}.xi.c2{background:#e8f4ea;color:#2e7d32}.xi.c3{background:var(--pri-50);color:var(--pri)}.xi.c4{background:#f1ecfb;color:#6a3fc1}
+.xhead .xt{flex:1;min-width:0}
+.xhead .xt span{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.xbody{padding:0 16px 16px}
+.xout{font-size:13.5px;margin-top:10px;padding:10px 12px;border-radius:10px;background:#eef7ef;color:#1e5b22;display:none}
+.xout.on{display:block}
+.xout a{color:inherit;font-weight:700}
+details.opt{border-top:1px solid var(--line2);background:#fafbfd}
+details.opt>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--txt);user-select:none}
+details.opt>summary::-webkit-details-marker{display:none}
+details.opt>summary .sv{flex:1;text-align:right;font-weight:500;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.opt>summary svg.i{color:var(--mut);transition:transform .2s;width:18px;height:18px}
+details.opt>summary svg.i.cv{order:3}
+details.opt[open]>summary svg.i.cv{transform:rotate(180deg)}
+details.opt>.ob{padding:0 16px 16px}
+details.opt .grid2{margin-top:0}
+details.opt p.muted{margin:10px 0 0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btnrow button{flex:1;min-width:150px}
+
+/* ---------- Dialoge ---------- */
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-height:88vh;box-shadow:0 24px 60px rgba(0,0,0,.35);color:var(--txt)}
+dialog::backdrop{background:rgba(15,23,35,.5);backdrop-filter:blur(2px)}
+dialog[open]{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.dlg{padding:20px;overflow:auto;max-height:88vh}
+.dlg h3{margin:0 0 12px;font-size:19px;letter-spacing:-.01em}
+.dlgbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.list button{display:flex;width:100%;text-align:left;margin-bottom:6px;justify-content:flex-start}
+.trow{display:grid;grid-template-columns:1fr 62px 96px 52px 36px;gap:4px;margin-bottom:6px;align-items:center}
+.trow input,.trow select{width:100%;padding:7px}
+.trow select{padding-right:22px;background-position:right 4px center;background-size:13px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice .ci{width:34px;height:34px;border-radius:10px;background:var(--line2);color:var(--pri);display:grid;place-items:center;flex:none}
+.choice b{display:block;font-size:14px}
+.choice small{display:block;color:var(--mut);font-size:12px;line-height:1.3;margin-top:1px}
+.choice:has(input:checked){border-color:var(--pri2);background:var(--pri-50)}
+.choice:has(input:checked) .ci{background:var(--pri);color:#fff}
+.choice:has(input:disabled){opacity:.45;cursor:default}
+.optbox{margin-top:14px;padding:14px;border-radius:14px;background:#f6f8fb}
+.optbox .grid2:first-child{margin-top:0}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:14.5px}
+@media (max-width:560px){
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92vh}
+  .dlg{max-height:92vh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  dialog[open]{animation:sheet .22s ease-out}
+  @keyframes sheet{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .hero h1{font-size:24px}
+  .tile{min-height:128px;padding:16px}
+  .rowhead{flex-wrap:wrap}
+  .rowhead input.rn{flex:1 1 100%;margin-bottom:2px}
+  .rowtools{margin-left:auto}
+  .ilines input{padding:8px 7px;font-size:15px}
+  .pdate{display:none}
+  .pinfo .pdm{display:block}
+}
+@media (max-width:380px){ .choices{grid-template-columns:1fr} .tiles{gap:10px} }
+
+/* ---------- Hinweise ---------- */
+.banner{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;background:#17212d;color:#fff;padding:12px 14px;border-radius:16px;z-index:50;display:none;align-items:center;gap:10px;box-shadow:var(--sh2);flex-wrap:wrap}
+body[data-view=project] .banner{bottom:calc(var(--navh) + 12px + env(safe-area-inset-bottom))}
+.banner.on{display:flex}.banner span{flex:1;min-width:180px;font-size:14px}
+.banner button.sec{background:rgba(255,255,255,.12);color:#fff}
+.toast{position:fixed;left:50%;transform:translate(-50%,8px);bottom:calc(24px + env(safe-area-inset-bottom));background:#17212d;color:#fff;padding:10px 16px;border-radius:24px;z-index:60;font-size:14px;opacity:0;transition:.25s;pointer-events:none;box-shadow:var(--sh2);max-width:90vw;text-align:center}
+body[data-view=project] .toast{bottom:calc(var(--navh) + 18px + env(safe-area-inset-bottom))}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
-<body>
-<header class="top">
-  <select id="projSel" aria-label="Verteiler"></select>
-  <button id="btnNew">+ Neu</button>
-  <button id="btnMng" aria-label="Verteiler verwalten">Verwalten</button>
-</header>
-<main>
-  <section id="tab-edit" class="tab on"></section>
-  <section id="tab-prev" class="tab"></section>
-  <section id="tab-exp" class="tab"></section>
-  <section id="tab-more" class="tab"></section>
-</main>
-<nav class="tabs">
-  <button data-tab="edit" class="on">Editor</button>
-  <button data-tab="prev">Vorschau</button>
-  <button data-tab="exp">Export</button>
-  <button data-tab="more">Mehr</button>
-</nav>
-<div class="banner" id="updBanner"><span id="updText">Neue Version verfügbar.</span><button id="updBtn">Jetzt aktualisieren</button><button id="updLater" class="sec sm">Später</button></div>
+<body data-view="home">
+<div id="v-home" class="view"></div>
+<div id="v-archive" class="view"></div>
+<div id="v-project" class="view">
+  <header class="appbar" id="projBar"></header>
+  <main class="wrap">
+    <section id="tab-edit" class="tab on"></section>
+    <section id="tab-prev" class="tab"></section>
+    <section id="tab-exp" class="tab"></section>
+    <section id="tab-more" class="tab"></section>
+  </main>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<div class="banner" id="updBanner"><span id="updText">Neue Version verfügbar.</span><button id="updBtn" class="sm">Jetzt aktualisieren</button><button id="updLater" class="sec sm">Später</button></div>
 <div class="toast" id="toast"></div>
 <datalist id="roomsList"></datalist>
+<input type="file" id="impFile" accept=".json,application/json" hidden>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 
 <script>
@@ -124,21 +320,25 @@ const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 const fmt = n => String(Math.round(n*1000)/1000).replace('.',',');
 
 function newProject(name){
-  return {id:uid(), name:name||'Neuer Verteiler', scheme:'dot', showRest:true,
+  const now=Date.now();
+  return {id:uid(), name:name||'Neue Beschriftung', scheme:'dot', showRest:true, created:now, updated:now,
           rows:[{id:uid(), name:'Reihe 1', te:12, items:[]}]};
 }
 function load(){
   try{ const t = localStorage.getItem(LS_KEY); if(t){ S = JSON.parse(t); } }catch(e){}
   if(!S || !S.projects){
-    S = {projects:[newProject('Verteiler 1')], cur:null, types:clone(DEFAULT_TYPES), rooms:DEFAULT_ROOMS.slice(), templates:[],
+    S = {projects:[], cur:null, types:clone(DEFAULT_TYPES), rooms:DEFAULT_ROOMS.slice(), templates:[],
          settings:{paper:'a4l', dpiPdf:600, dpiDev:360, rotate:false, fontScale:100, prevMode:'pdf', prevFit:true}};
-    S.cur = S.projects[0].id;
   }
+  S.types=S.types||clone(DEFAULT_TYPES); S.rooms=S.rooms||DEFAULT_ROOMS.slice(); S.templates=S.templates||[];
   S.settings = Object.assign({paper:'a4l',dpiPdf:600,dpiDev:360,rotate:false,fontScale:100,prevMode:'pdf',prevFit:true}, S.settings||{});
-  if(!S.projects.find(p=>p.id===S.cur)) S.cur = S.projects[0].id;
+  if(!S.projects.find(p=>p.id===S.cur)) S.cur = S.projects[0]?.id || null;
 }
 let saveT;
-function save(){ clearTimeout(saveT); saveT = setTimeout(()=>{ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){ toast('Speichern im Browser fehlgeschlagen'); } }, 200); }
+function save(){
+  if(typeof view!=='undefined' && view==='project'){ const p=P(); if(p) p.updated=Date.now(); }   // „zuletzt bearbeitet“ fürs Archiv
+  clearTimeout(saveT); saveT = setTimeout(()=>{ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){ toast('Speichern im Browser fehlgeschlagen'); } }, 200);
+}
 const P = () => S.projects.find(p=>p.id===S.cur);
 
 function toast(t){ const e=document.getElementById('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),2200); }
@@ -301,72 +501,113 @@ function layoutField(it, info){
   return {texts,line};
 }
 
+
+/* ============================ Symbole ============================ */
+const ICONS = {
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  archive:'<rect x="3" y="3" width="18" height="5" rx="1.5"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/>',
+  back:'<path d="M15 18l-6-6 6-6"/>',
+  right:'<path d="M9 18l6-6-6-6"/>',
+  down:'<path d="M6 9l6 6 6-6"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  export:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  tag:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',
+  db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  layers:'<path d="M12 3L2 8l10 5 10-5z"/><path d="M2 13l10 5 10-5M2 18l10 5 10-5"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  camera:'<path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>',
+  board:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M8 9v6M13 9v6"/>',
+  up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+  dn:'<path d="M12 5v14M19 12l-7 7-7-7"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+};
+const ic = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
+
 /* ============================ Editor ============================ */
 function refreshRooms(){
   document.getElementById('roomsList').innerHTML = S.rooms.map(r=>`<option value="${esc(r)}">`).join('');
-}
-function refreshProjSel(){
-  const s=document.getElementById('projSel');
-  s.innerHTML = S.projects.map(p=>`<option value="${p.id}" ${p.id===S.cur?'selected':''}>${esc(p.name)}</option>`).join('');
 }
 function renderEdit(){
   const p=P(), comp=compute(p), el=document.getElementById('tab-edit');
   const typeOpts = S.types.map(t=>`<option value="${t.id}">${esc(t.name)} · ${fmt(t.te)} TE</option>`).join('');
   const tplOpts = S.templates.map(t=>`<option value="${t.id}">${esc(t.name)} (${t.kind==='row'?'Reihe':'Gruppe'})</option>`).join('');
   el.innerHTML = p.rows.map((r,ri)=>{
-    const used=rowUsed(r), over=used>r.te+1e-6;
+    const used=rowUsed(r), over=used>r.te+1e-6, pct=Math.min(100, r.te? used/r.te*100 : 0);
     return `<div class="card" data-row="${r.id}">
       <div class="rowhead">
         <input class="rn" data-f="rname" value="${esc(r.name)}" aria-label="Reihenname">
-        <input class="te" type="number" inputmode="decimal" step="0.5" min="1" data-f="rte" value="${r.te}" aria-label="TE der Reihe"><span class="used">TE</span>
-        <button class="sec sm" data-a="rowup" ${ri===0?'disabled':''}>↑</button>
-        <button class="sec sm" data-a="rowdn" ${ri===p.rows.length-1?'disabled':''}>↓</button>
-        <button class="sec sm" data-a="rowtpl">Als Vorlage</button>
-        <button class="danger sm" data-a="rowdel">✕</button>
+        <div class="tebox"><input class="te" type="number" inputmode="decimal" step="0.5" min="1" data-f="rte" value="${r.te}" aria-label="TE der Reihe"><span>TE</span></div>
+        <div class="rowtools">
+          <button class="icon" data-a="rowup" ${ri===0?'disabled':''} title="Reihe nach oben">${ic('up')}</button>
+          <button class="icon" data-a="rowdn" ${ri===p.rows.length-1?'disabled':''} title="Reihe nach unten">${ic('dn')}</button>
+          <button class="icon" data-a="rowtpl" title="Als Vorlage speichern">${ic('layers')}</button>
+          <button class="icon del" data-a="rowdel" title="Reihe löschen">${ic('trash')}</button>
+        </div>
       </div>
-      <div class="used ${over?'over':''}">${fmt(used)} von ${fmt(r.te)} TE belegt · ${over?'ZU VIEL: '+fmt(used-r.te)+' TE':'frei: '+fmt(r.te-used)+' TE'}</div>
+      <div class="usage"><div class="bar ${over?'over':''}"><i style="width:${pct}%"></i></div>
+        <span class="used ${over?'over':''}">${fmt(used)} / ${fmt(r.te)} TE · ${over?'ZU VIEL: '+fmt(used-r.te):'frei '+fmt(r.te-used)}</span></div>
+      ${r.items.length?'':'<p class="muted" style="margin:12px 0 0">Noch keine Bauteile in dieser Reihe.</p>'}
       ${r.items.map((it,ii)=>itemHtml(it,ii,r,comp)).join('')}
-      <div class="addbar">
-        <select data-f="addtype">${typeOpts}</select>
-        <input type="number" inputmode="numeric" min="1" max="60" value="1" data-f="addqty" aria-label="Anzahl">
-        <button data-a="add">+ Hinzufügen</button>
-      </div>
-      <div class="addbar" style="margin-top:4px"><span class="muted">Nummerierung des ersten neuen Bauteils:</span>
-        <select data-f="addgrp" style="min-width:0;flex:none"><option value="">FI/Gruppe: auto</option>${Array.from({length:12},(_,i)=>`<option value="${i+1}">FI/Gruppe F${i+1}</option>`).join('')}</select>
-        <select data-f="addnum" style="min-width:0;flex:none"><option value="">Nr.: fortlaufend</option>${Array.from({length:40},(_,i)=>`<option value="${i+1}">Nr. ${i+1}</option>`).join('')}</select>
-      </div>
-      <div class="addbar">
-        <button class="sec sm" data-a="figroup">FI + Sicherungen</button>
-        <button class="sec sm" data-a="free">Freies Bauteil</button>
-        ${S.templates.length?`<select data-f="addtpl">${tplOpts}</select><button class="sec sm" data-a="instpl">Vorlage einfügen</button>`:''}
+      <div class="addzone">
+        <div class="addbar">
+          <select data-f="addtype" aria-label="Bauteil">${typeOpts}</select>
+          <input type="number" inputmode="numeric" min="1" max="60" value="1" data-f="addqty" aria-label="Anzahl">
+          <button data-a="add">${ic('plus')}Hinzufügen</button>
+        </div>
+        <details class="more"><summary>Nummerierung des ersten neuen Bauteils ${ic('down')}</summary>
+          <div class="addbar" style="margin-top:6px">
+            <select data-f="addgrp" style="flex:1;min-width:140px"><option value="">FI/Gruppe: auto</option>${Array.from({length:12},(_,i)=>`<option value="${i+1}">FI/Gruppe F${i+1}</option>`).join('')}</select>
+            <select data-f="addnum" style="flex:1;min-width:140px"><option value="">Nr.: fortlaufend</option>${Array.from({length:40},(_,i)=>`<option value="${i+1}">Nr. ${i+1}</option>`).join('')}</select>
+          </div></details>
+        <div class="addbar">
+          <button class="sec sm" data-a="figroup">${ic('bolt')}FI + Sicherungen</button>
+          <button class="sec sm" data-a="free">${ic('box')}Freies Bauteil</button>
+          ${S.templates.length?`<select data-f="addtpl" style="flex:1;min-width:140px;padding-top:7px;padding-bottom:7px;font-size:14px">${tplOpts}</select><button class="sec sm" data-a="instpl">${ic('layers')}Vorlage einfügen</button>`:''}
+        </div>
       </div>
     </div>`;
-  }).join('') + `<div class="addbar"><button data-a="rowadd">+ Reihe hinzufügen</button>${S.templates.some(t=>t.kind==='row')?'<button class="sec" data-a="rowfromtpl">+ Reihe aus Vorlage</button>':''}<button class="sec" data-a="photo">Foto → Reihen</button></div>`;
+  }).join('') + `<div class="endbar">
+      <button class="main" data-a="rowadd">${ic('plus')}Reihe hinzufügen</button>
+      ${S.templates.some(t=>t.kind==='row')?`<button data-a="rowfromtpl">${ic('layers')}Reihe aus Vorlage</button>`:''}
+      <button data-a="photo">${ic('camera')}Foto → Reihen</button></div>`;
+  renderProjBar();
 }
 function itemHtml(it,ii,r,comp){
   const info=comp[it.uid]||{id:''};
   const rl = 'list="roomsList"';
   let body='';
   if(it.kind==='fuse'){
-    body = `<div class="ilines">${[0,1,2].map(i=>`<input ${rl} data-l="${i}" value="${esc(it.lines[i])}" placeholder="${i===0?'Raum / Bez.':''}" aria-label="Zeile ${i+1}">`).join('')}</div>`;
+    body = `<div class="ilines">${[0,1,2].map(i=>`<input ${rl} data-l="${i}" value="${esc(it.lines[i])}" placeholder="${i===0?'Raum / Bezeichnung':'Zeile '+(i+1)}" aria-label="Zeile ${i+1}">`).join('')}</div>`;
   }else if(it.kind==='fi'){
-    body = `<div class="grid2"><label class="f" style="flex:1">Nennwerte (z. B. 40/0,03A)<input data-d="detail" value="${esc(it.detail)}"></label>
-            <label class="f" style="flex:1">Zusatzzeile<input ${rl} data-l="0" value="${esc(it.lines[0])}" placeholder="${it.autoRange?'(automatisch: Sicherungsbereich)':''}"></label></div>
-            <div class="muted" style="margin-top:4px">${info.range?`Zugehörige Sicherungen: ${esc(info.range)}`:'Noch keine Sicherungen nach diesem FI.'}</div>`;
+    body = `<div class="grid2" style="margin-top:8px"><label class="f">Nennwerte (z. B. 40/0,03A)<input data-d="detail" value="${esc(it.detail)}"></label>
+            <label class="f">Zusatzzeile<input ${rl} data-l="0" value="${esc(it.lines[0])}" placeholder="${it.autoRange?'(automatisch: Sicherungsbereich)':''}"></label></div>
+            <div class="muted" style="margin-top:6px">${info.range?`Zugehörige Sicherungen: <b>${esc(info.range)}</b>`:'Noch keine Sicherungen nach diesem FI.'}</div>`;
   }else if(it.kind==='device'){
     body = `<div class="ilines one"><input ${rl} data-l="0" value="${esc(it.lines[0])}" placeholder="Bezeichnung (z. B. Schaltaktor Flur)"></div>
             <div class="ilines" style="grid-template-columns:1fr 1fr"><input ${rl} data-l="1" value="${esc(it.lines[1])}" placeholder="Zusatzzeile 1"><input ${rl} data-l="2" value="${esc(it.lines[2])}" placeholder="Zusatzzeile 2"></div>`;
   }
   return `<div class="item k-${it.kind}" data-uid="${it.uid}">
     <div class="ihead"><span class="badge">${esc(info.id||'–')}</span><span class="tname">${esc(it.name)} · ${fmt(it.te)} TE</span>
-      <button class="sec sm" data-a="iup">↑</button><button class="sec sm" data-a="idn">↓</button><button class="sec sm" data-a="idup">⧉</button><button class="danger sm" data-a="idel">✕</button></div>
+      <div class="iacts"><button class="icon" data-a="iup" title="nach oben">${ic('up')}</button><button class="icon" data-a="idn" title="nach unten">${ic('dn')}</button><button class="icon" data-a="idup" title="duplizieren">${ic('copy')}</button><button class="icon del" data-a="idel" title="löschen">${ic('x')}</button></div></div>
     ${body}
-    <details class="more" ${(ii===0||it.fiNo||it.grp||it.num)?'open':''}><summary>Nummerierung &amp; Optionen</summary><div class="grid2">
+    <details class="more" ${(ii===0||it.fiNo||it.grp||it.num)?'open':''}><summary>Nummerierung &amp; Optionen ${ic('down')}</summary><div class="grid2">
       ${it.kind==='fi'?`<label class="f">FI-Nummer${numSel('fiNo',it.fiNo,12,'automatisch','F')}</label>`:''}
       ${it.kind==='fuse'?`<label class="f">Zu FI-Gruppe${numSel('grp',it.grp,12,'wie zuvor','F')}</label><label class="f">Startnummer hier${numSel('num',it.num,40,'fortlaufend','')}</label>`:''}
       <label class="f">Nummer manuell<input data-d="idOv" value="${esc(it.idOv)}" placeholder="${esc(info.id)}" style="width:110px"></label>
       <label class="f">Breite (TE)<input type="number" step="0.5" inputmode="decimal" data-d="te" value="${it.te}" style="width:90px"></label>
-      ${it.kind==='fi'?`<label class="f">Sicherungsbereich zeigen<input type="checkbox" data-d="autoRange" ${it.autoRange?'checked':''}></label>`:''}
+      ${it.kind==='fi'?`<label class="f">Bereich zeigen<input type="checkbox" data-d="autoRange" ${it.autoRange?'checked':''}></label>`:''}
     </div></details></div>`;
 }
 
@@ -595,7 +836,8 @@ function summarize(items){
   const out=[]; items.forEach(it=>{ const k=it.name+'|'+it.te; const l=out[out.length-1]; if(l&&l.k===k) l.n++; else out.push({k,n:1,name:it.name,te:it.te}); });
   return out.map(o=>`${o.n>1?o.n+'× ':''}${o.name}${o.name==='Sicherung'?'':' ('+fmt(o.te)+' TE)'}`).join(', ');
 }
-function dlgPhoto(){
+function dlgPhoto(opts={}){
+  const inProj = view==='project' && !opts.newName && P();
   const s=S.settings; let dataUrl=null, result=null;
   openDlg(`<h3>Foto → Reihen</h3>
     <p class="muted">Foto möglichst gerade von vorn, Abdeckung offen, alle Reihen im Bild. Das Foto wird zur Auswertung an die Anthropic-API gesendet; die Erkennung ist ein Vorschlag und muss geprüft werden.</p>
@@ -622,60 +864,232 @@ function dlgPhoto(){
         st.textContent='';
         d.querySelector('#res').innerHTML=`<h3 style="margin-top:12px">Vorschlag</h3>${result.map(r=>`<div class="card" style="margin-bottom:6px"><b>${esc(r.name)}</b> · ${fmt(r.items.reduce((a,b)=>a+b.te,0))} von ${fmt(r.te)} TE<div class="muted">${esc(summarize(r.items))||'leer'}</div></div>`).join('')||'<p class="muted">Nichts erkannt.</p>'}
           ${data.analyse?`<p class="muted">Analyse: ${esc(data.analyse)}</p>`:''}${data.notes?`<p class="muted">Hinweis: ${esc(data.notes)}</p>`:''}
-          <div class="dlgbtn"><button class="sec" id="toCur">Zum aktuellen Verteiler</button><button id="toNew">Als neuer Verteiler</button></div>`;
-        d.querySelector('#toCur').onclick=()=>{ P().rows.push(...result); save(); closeDlg(); tab='edit'; renderAll(); toast('Reihen übernommen – bitte prüfen'); };
-        d.querySelector('#toNew').onclick=()=>{ const p=newProject('Verteiler (Foto)'); p.rows=result; S.projects.push(p); S.cur=p.id; save(); closeDlg(); tab='edit'; renderAll(); toast('Verteiler angelegt – bitte prüfen'); };
+          <div class="dlgbtn">${inProj?'<button class="sec" id="toCur">Zur aktuellen Beschriftung</button>':''}<button id="toNew">${inProj?'Als neue Beschriftung':'Beschriftung erstellen'}</button></div>`;
+        if(inProj) d.querySelector('#toCur').onclick=()=>{ P().rows.push(...result); save(); closeDlg(); tab='edit'; renderAll(); toast('Reihen übernommen – bitte prüfen'); };
+        d.querySelector('#toNew').onclick=()=>{ const p=newProject(opts.newName||'Beschriftung (Foto)'); p.rows=result; S.projects.push(p); S.cur=p.id; save(); closeDlg(); go('project'); toast('Beschriftung angelegt – bitte prüfen'); };
       }catch(err){ st.textContent=(err.message==='Failed to fetch'?'Keine Verbindung zur API':err.message); }
       go.disabled=false;
     };
   });
 }
 
-/* ============================ Verteiler-Verwaltung ============================ */
-document.getElementById('projSel').onchange=e=>{ S.cur=e.target.value; save(); renderAll(); };
-document.getElementById('btnNew').onclick=()=>{
-  openDlg(`<h3>Neuer Verteiler</h3><label class="f">Name<input id="nm" placeholder="z. B. UV Haus Müller"></label>
-    <div class="dlgbtn"><button class="sec" data-close>Abbrechen</button><button id="ok">Anlegen</button></div>`,
-  d=>{ d.querySelector('#ok').onclick=()=>{ const p=newProject(d.querySelector('#nm').value.trim()||'Neuer Verteiler'); S.projects.push(p); S.cur=p.id; save(); closeDlg(); renderAll(); }; });
-};
-
-function dlgProjects(){
-  const draw=()=>{
-    dlgBody.innerHTML=`<h3>Verteiler verwalten</h3>${S.projects.map((p,i)=>`<div class="card" style="margin-bottom:8px" data-i="${i}">
-      <div class="grid2" style="margin-top:0"><input data-n value="${esc(p.name)}" style="flex:1" aria-label="Name"><button class="sec sm" data-open>${p.id===S.cur?'Aktiv':'Öffnen'}</button></div>
-      <div class="grid2"><span class="muted" style="flex:1">${p.rows.length} Reihe(n), ${p.rows.reduce((a,r)=>a+r.items.length,0)} Bauteile</span><button class="sec sm" data-dup>Duplizieren</button><button class="danger sm" data-del>Löschen</button></div></div>`).join('')}
-      <div class="dlgbtn"><button class="sec" id="new">+ Neuer Verteiler</button><button id="ok">Fertig</button></div>`;
-    dlgBody.querySelectorAll('[data-i]').forEach(el=>{ const i=+el.dataset.i, p=S.projects[i];
-      el.querySelector('[data-n]').onchange=e=>{ p.name=e.target.value.trim()||p.name; save(); refreshProjSel(); };
-      el.querySelector('[data-open]').onclick=()=>{ S.cur=p.id; save(); refreshProjSel(); draw(); };
-      el.querySelector('[data-dup]').onclick=()=>{ const c=clone(p); c.id=uid(); c.name+=' (Kopie)'; c.rows.forEach(r=>{r.id=uid(); r.items.forEach(x=>x.uid=uid());}); S.projects.splice(i+1,0,c); save(); refreshProjSel(); draw(); };
-      el.querySelector('[data-del]').onclick=()=>{ if(!confirm(`Verteiler „${p.name}“ endgültig löschen?`)) return;
-        S.projects.splice(i,1); if(!S.projects.length) S.projects.push(newProject('Verteiler 1')); if(!S.projects.find(x=>x.id===S.cur)) S.cur=S.projects[0].id; save(); refreshProjSel(); draw(); }; });
-    dlgBody.querySelector('#new').onclick=()=>{ const p=newProject('Neuer Verteiler'); S.projects.push(p); S.cur=p.id; save(); refreshProjSel(); draw(); };
-    dlgBody.querySelector('#ok').onclick=()=>{ closeDlg(); renderAll(); };
-  }; draw(); if(!dlg.open) dlg.showModal();
+/* ============================ Ansichten / Navigation ============================ */
+let view = 'home', navDepth = 0, archQ = '';
+function go(v, o={}){
+  if(v==='project') tab = o.tab || 'edit';
+  view = v;
+  try{ if(o.replace) history.replaceState({view:v},''); else { history.pushState({view:v},''); navDepth++; } }catch(e){}
+  renderAll(); window.scrollTo(0,0);
 }
-document.getElementById('btnMng').onclick=dlgProjects;
+function goBack(){ if(navDepth>0) history.back(); else go('home',{replace:true}); }
+window.addEventListener('popstate', e=>{
+  navDepth = Math.max(0, navDepth-1);
+  view = (e.state && e.state.view) || 'home';
+  if(view==='project' && !P()) view='home';
+  closeDlg(); renderAll(); window.scrollTo(0,0);
+});
+function openProject(id){ S.cur=id; save(); go('project'); }
+
+const projTE = p => p.rows.reduce((a,r)=>a+Number(r.te||0),0);
+const projItems = p => p.rows.reduce((a,r)=>a+r.items.length,0);
+const projMeta = p => `${p.rows.length} ${p.rows.length===1?'Reihe':'Reihen'} · ${projItems(p)} Bauteile · ${fmt(projTE(p))} TE`;
+function relDate(ts){
+  if(!ts) return '–';
+  const d=new Date(ts), n=new Date(), day=86400000;
+  const d0=new Date(d.getFullYear(),d.getMonth(),d.getDate()), n0=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  const diff=Math.round((n0-d0)/day), hm=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  if(diff===0) return 'heute, '+hm;
+  if(diff===1) return 'gestern, '+hm;
+  return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+}
+const byUpdated = (a,b) => (b.updated||0)-(a.updated||0);
+function thumb(p){
+  const rows = p.rows.slice(0,4);
+  return `<div class="pthumb">${rows.map(r=>`<i style="--u:${Math.min(100,Math.round(r.te?rowUsed(r)/r.te*100:0))}%"></i>`).join('')}</div>`;
+}
+function projRow(p, actions){
+  return `<div class="prow" data-open="${p.id}" role="button" tabindex="0">
+    ${thumb(p)}
+    <div class="pinfo"><b>${esc(p.name)}</b><span>${projMeta(p)}</span>${p.updated?`<span class="pdm">bearbeitet ${relDate(p.updated)}</span>`:''}</div>
+    <span class="pdate">${relDate(p.updated)}</span>
+    ${actions?`<div class="pacts"><button class="icon" data-dup="${p.id}" title="Duplizieren">${ic('copy')}</button><button class="icon del" data-del="${p.id}" title="Löschen">${ic('trash')}</button></div>`:ic('right')}
+  </div>`;
+}
+function bindProjList(root){
+  root.querySelectorAll('[data-open]').forEach(el=>{
+    el.onclick=e=>{ if(e.target.closest('button')) return; openProject(el.dataset.open); };
+    el.onkeydown=e=>{ if(e.key==='Enter') openProject(el.dataset.open); };
+  });
+  root.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{ duplicateProject(b.dataset.dup); renderAll(); toast('Kopie angelegt'); });
+  root.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ const p=S.projects.find(x=>x.id===b.dataset.del); if(!p||!confirm(`„${p.name}“ endgültig löschen?`)) return; deleteProject(p.id); renderAll(); toast('Gelöscht'); });
+}
+function duplicateProject(id, name){
+  const src=S.projects.find(x=>x.id===id); if(!src) return null;
+  const c=clone(src); c.id=uid(); c.name = name || src.name+' (Kopie)'; c.created=c.updated=Date.now();
+  c.rows.forEach(r=>{ r.id=uid(); r.items.forEach(x=>x.uid=uid()); });
+  S.projects.splice(S.projects.indexOf(src)+1,0,c); save(); return c;
+}
+function deleteProject(id){
+  S.projects=S.projects.filter(x=>x.id!==id);
+  if(S.cur===id) S.cur = S.projects[0]?.id || null;
+  save();
+}
+
+/* ---------- Startseite ---------- */
+function renderHome(){
+  const el=document.getElementById('v-home'), n=S.projects.length;
+  const recent=[...S.projects].sort(byUpdated).slice(0,3);
+  el.innerHTML=`
+  <header class="hero"><div class="in">
+    <div class="kick">Verteiler-Beschriftung</div>
+    <h1>Beschriftungsstreifen<br>für Elektroverteiler</h1>
+    <p>In Originalmaßen für PDF-Druck und Brother P&#8209;touch.</p>
+    <div class="strip" aria-hidden="true">
+      <div class="w4 fi"><b>F1</b>FI-Schutzschalter 40/0,03A<br><span style="font-size:9px">Sicherungen F1.1 - F1.3</span></div>
+      <div><b>F1.1</b>Küche</div><div><b>F1.2</b>Bad</div><div><b>F1.3</b>Flur</div>
+    </div>
+  </div></header>
+  <div class="wrap">
+    <div class="tiles">
+      <button class="tile pri" id="hNew"><span class="ti">${ic('plus')}</span><b>Neue Beschriftung</b><span>Leer, aus Vorlage, Foto oder als Kopie</span></button>
+      <button class="tile" id="hArc"><span class="ti">${ic('archive')}</span><b>Archiv</b><span>${n===0?'Noch keine gespeichert':n===1?'1 Beschriftung':n+' Beschriftungen'}</span></button>
+    </div>
+    ${recent.length?`<div class="sect">Zuletzt bearbeitet</div><div class="plist" id="hRecent">${recent.map(p=>projRow(p,false)).join('')}</div>`:''}
+    <div class="sect">Verwaltung</div>
+    <div class="menu">
+      <button class="mrow" id="hTypes"><span class="mi">${ic('box')}</span><span class="mt">Bauteilliste<small>Breiten, Art und Kennbuchstaben</small></span><span class="cnt">${S.types.length}</span>${ic('right')}</button>
+      <button class="mrow" id="hRooms"><span class="mi">${ic('pin')}</span><span class="mt">Räume / Bezeichnungen<small>Auswahlliste für die Felder</small></span><span class="cnt">${S.rooms.length}</span>${ic('right')}</button>
+      <button class="mrow" id="hTpl"><span class="mi">${ic('layers')}</span><span class="mt">Vorlagen<small>Wiederkehrende Reihen und FI-Gruppen</small></span><span class="cnt">${S.templates.length}</span>${ic('right')}</button>
+      <button class="mrow" id="hBak"><span class="mi">${ic('db')}</span><span class="mt">Datensicherung<small>Alles sichern oder Datei einlesen</small></span>${ic('right')}</button>
+      <button class="mrow" id="hUpd"><span class="mi">${ic('refresh')}</span><span class="mt">App-Version ${APP_VERSION}<small>Nach Update suchen</small></span>${ic('right')}</button>
+    </div>
+    <p class="foot">Daten liegen lokal im Browser dieses Geräts – regelmäßig sichern.</p>
+  </div>`;
+  el.querySelector('#hNew').onclick=()=>dlgNew();
+  el.querySelector('#hArc').onclick=()=>go('archive');
+  el.querySelector('#hTypes').onclick=dlgTypes;
+  el.querySelector('#hRooms').onclick=dlgRooms;
+  el.querySelector('#hTpl').onclick=dlgTemplates;
+  el.querySelector('#hBak').onclick=dlgBackup;
+  el.querySelector('#hUpd').onclick=()=>checkUpdate(true);
+  bindProjList(el);
+}
+
+/* ---------- Archiv ---------- */
+function appbar(title, sub, extra=''){
+  return `<div class="in"><button class="back" data-back aria-label="Zurück">${ic('back')}</button><div class="tt"><b>${esc(title)}</b><span>${esc(sub)}</span></div>${extra}</div>`;
+}
+function renderArchive(){
+  const el=document.getElementById('v-archive'), n=S.projects.length, sort=S.settings.archSort||'date';
+  el.innerHTML=`<header class="appbar">${appbar('Archiv', n===1?'1 Beschriftung':n+' Beschriftungen', `<button class="sm" id="aNew">${ic('plus')}Neu</button>`)}</header>
+  <div class="wrap">
+    ${n?`<div class="toolbar">
+      <div class="search">${ic('search')}<input id="aq" type="search" placeholder="Suchen …" value="${esc(archQ)}" autocomplete="off"></div>
+      <div class="seg" id="aSort"><button data-s="date" class="${sort==='date'?'on':''}">Zuletzt</button><button data-s="name" class="${sort==='name'?'on':''}">Name</button></div>
+    </div>`:''}
+    <div id="aList"></div>
+    <div class="btnrow" style="margin-top:18px"><button class="sec" id="aImp">${ic('db')}Sicherung einlesen</button>${n?`<button class="sec" id="aAll">${ic('export')}Alles sichern</button>`:''}</div>
+  </div>`;
+  el.querySelector('[data-back]').onclick=goBack;
+  el.querySelector('#aNew').onclick=()=>dlgNew();
+  el.querySelector('#aImp').onclick=pickImport;
+  el.querySelector('#aAll')?.addEventListener('click',()=>exportData(S.projects));
+  const q=el.querySelector('#aq');
+  if(q) q.oninput=()=>{ archQ=q.value; drawArchiveList(); };
+  el.querySelectorAll('#aSort [data-s]').forEach(b=>b.onclick=()=>{ S.settings.archSort=b.dataset.s; save(); renderArchive(); });
+  drawArchiveList();
+}
+function drawArchiveList(){
+  const host=document.getElementById('aList'); if(!host) return;
+  const sort=S.settings.archSort||'date', q=archQ.trim().toLowerCase();
+  let list=[...S.projects];
+  if(q) list=list.filter(p=>p.name.toLowerCase().includes(q) || p.rows.some(r=>r.name.toLowerCase().includes(q)));
+  list.sort(sort==='name' ? (a,b)=>a.name.localeCompare(b.name,'de',{numeric:true}) : byUpdated);
+  if(!S.projects.length){
+    host.innerHTML=`<div class="empty"><div class="ei">${ic('archive')}</div><b>Das Archiv ist noch leer</b>Erstelle deine erste Beschriftung oder lies eine Datensicherung ein.<div style="margin-top:16px"><button id="eNew">${ic('plus')}Neue Beschriftung</button></div></div>`;
+    host.querySelector('#eNew').onclick=()=>dlgNew();
+    return;
+  }
+  host.innerHTML = list.length ? `<div class="plist">${list.map(p=>projRow(p,true)).join('')}</div>` : `<div class="empty"><b>Nichts gefunden</b>Kein Eintrag passt zu „${esc(archQ)}“.</div>`;
+  bindProjList(host);
+}
+
+/* ---------- Neue Beschriftung ---------- */
+function dlgNew(){
+  const rowTpls=S.templates.filter(t=>t.kind==='row'), hasP=S.projects.length>0;
+  const choice=(v,icon,title,sub,dis)=>`<label class="choice"><input type="radio" name="mode" value="${v}" ${v==='empty'?'checked':''} ${dis?'disabled':''}><span class="ci">${ic(icon)}</span><span><b>${title}</b><small>${sub}</small></span></label>`;
+  openDlg(`<h3>Neue Beschriftung</h3>
+    <label class="f">Name der Verteilung<input id="nm" placeholder="z. B. UV Haus Müller" autocomplete="off"></label>
+    <div class="choices">
+      ${choice('empty','board','Leer starten','Reihen selbst aufbauen')}
+      ${choice('tpl','layers','Aus Vorlagen',rowTpls.length?rowTpls.length+' Reihen-Vorlage(n)':'keine Reihen-Vorlagen',!rowTpls.length)}
+      ${choice('copy','copy','Kopie',hasP?'aus dem Archiv übernehmen':'Archiv ist leer',!hasP)}
+      ${choice('photo','camera','Foto → Reihen','Verteiler fotografieren')}
+    </div>
+    <div class="optbox" id="opts"></div>
+    <div class="dlgbtn"><button class="sec" data-close>Abbrechen</button><button id="ok">${ic('plus')}Erstellen</button></div>`,
+  d=>{
+    const opts=d.querySelector('#opts');
+    const mode=()=>d.querySelector('input[name=mode]:checked').value;
+    const draw=()=>{
+      const m=mode();
+      if(m==='empty') opts.innerHTML=`<div class="grid2"><label class="f">Anzahl Reihen<input id="nr" type="number" min="1" max="20" value="1" inputmode="numeric"></label><label class="f">TE je Reihe<input id="nte" type="number" min="1" max="60" step="0.5" value="${S.settings.maxTE||12}" inputmode="decimal"></label></div>`;
+      else if(m==='tpl') opts.innerHTML=`<div class="muted" style="margin-bottom:4px">Jede gewählte Vorlage wird eine Reihe:</div>${rowTpls.map(t=>`<label class="chk"><input type="checkbox" value="${t.id}"> ${esc(t.name)} <span class="muted">· ${fmt(t.te)} TE, ${t.items.length} Bauteile</span></label>`).join('')}`;
+      else if(m==='copy') opts.innerHTML=`<label class="f">Vorlage aus dem Archiv<select id="src">${[...S.projects].sort(byUpdated).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>
+        <label class="chk"><input type="checkbox" id="clr"> Raumbezeichnungen der Sicherungen leeren</label>`;
+      else opts.innerHTML=`<div class="muted">Im nächsten Schritt wählst du das Foto. Reihen und Bauteile werden per Claude-API vorgeschlagen (eigener API-Schlüssel nötig).</div>`;
+    };
+    d.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=draw); draw();
+    setTimeout(()=>d.querySelector('#nm').focus(),50);
+    d.querySelector('#ok').onclick=()=>{
+      const name=d.querySelector('#nm').value.trim(), m=mode();
+      let p;
+      if(m==='empty'){
+        const n=Math.max(1,Math.min(20,+d.querySelector('#nr').value||1)), te=Math.max(1,parseFloat(String(d.querySelector('#nte').value).replace(',','.'))||12);
+        p=newProject(name||'Neue Beschriftung'); p.rows=Array.from({length:n},(_,i)=>({id:uid(),name:'Reihe '+(i+1),te,items:[]}));
+      }else if(m==='tpl'){
+        const ids=[...opts.querySelectorAll('input:checked')].map(x=>x.value); if(!ids.length){ toast('Bitte mindestens eine Vorlage wählen'); return; }
+        p=newProject(name||'Neue Beschriftung'); p.rows=ids.map(id=>{ const t=S.templates.find(x=>x.id===id); const r={id:uid(),name:t.name,te:t.te,items:[]}; insertTemplate(r,t); return r; });
+      }else if(m==='copy'){
+        const src=S.projects.find(x=>x.id===d.querySelector('#src').value);
+        p=duplicateProject(src.id, name||src.name+' (Kopie)');
+        if(d.querySelector('#clr').checked) p.rows.forEach(r=>r.items.forEach(it=>{ if(it.kind==='fuse') it.lines=['','','']; }));
+        S.cur=p.id; save(); closeDlg(); go('project'); return;
+      }else{ closeDlg(); dlgPhoto({newName:name}); return; }
+      S.projects.push(p); S.cur=p.id; save(); closeDlg(); go('project');
+    };
+  });
+}
+
+/* ---------- Datensicherung ---------- */
+function pickImport(){ const f=document.getElementById('impFile'); f.value=''; f.click(); }
+document.getElementById('impFile').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ importData(JSON.parse(await f.text())); }catch(err){ toast('Datei nicht lesbar'); } e.target.value=''; };
+function dlgBackup(){
+  openDlg(`<h3>Datensicherung</h3><p class="muted" style="margin-top:0">Sichert alle Beschriftungen, Bauteilliste, Räume und Vorlagen als Datei. Beim Einlesen wird zusammengeführt – vorhandene Daten bleiben erhalten.</p>
+    <div class="btnrow" style="margin-top:14px"><button id="bAll" ${S.projects.length?'':'disabled'}>${ic('export')}Alles sichern</button><button class="sec" id="bImp">${ic('db')}Datei einlesen</button></div>
+    <div class="dlgbtn"><button class="ghost" data-close>Schließen</button></div>`,
+  d=>{ d.querySelector('#bAll').onclick=()=>exportData(S.projects); d.querySelector('#bImp').onclick=()=>{ closeDlg(); pickImport(); }; });
+}
 
 /* ============================ Vorschau ============================ */
 function renderPrev(){
   const p=P(), comp=compute(p), s=S.settings, el=document.getElementById('tab-prev');
   const hMm = s.prevMode==='dev'?H_DEV:H_PDF;
-  el.innerHTML=`<div class="card"><div class="grid2" style="margin:0">
-    <label class="f">Ansicht<select id="pm"><option value="pdf" ${s.prevMode==='pdf'?'selected':''}>PDF (Höhe 21,5 mm)</option><option value="dev" ${s.prevMode==='dev'?'selected':''}>Beschriftungsgerät (Höhe 18 mm)</option></select></label>
-    <label class="f">Breite<select id="pf"><option value="1" ${s.prevFit?'selected':''}>An Bildschirm anpassen</option><option value="0" ${!s.prevFit?'selected':''}>Groß (scrollen)</option></select></label></div></div><div id="pv"></div>`;
+  el.innerHTML=`<div class="toolbar">
+    <div class="seg" id="pm"><button data-v="pdf" class="${s.prevMode!=='dev'?'on':''}">PDF · 21,5 mm</button><button data-v="dev" class="${s.prevMode==='dev'?'on':''}">P-touch · 18 mm</button></div>
+    <div class="seg" id="pf"><button data-v="1" class="${s.prevFit?'on':''}">Angepasst</button><button data-v="0" class="${!s.prevFit?'on':''}">Groß</button></div>
+  </div><div id="pv"></div>`;
   const host=el.querySelector('#pv');
   p.rows.forEach(r=>{
     const div=document.createElement('div'); div.className='prevrow';
-    const wmm=Math.max(r.te, p.showRest?0:rowUsed(r))*TE_MM;
-    div.innerHTML=`<p class="prevlab"><b>${esc(r.name)}</b> · ${fmt(r.te)} TE · ${fmt(Math.round(r.te*TE_MM*10)/10)} mm × ${fmt(hMm)} mm</p>`;
+    div.innerHTML=`<p class="prevlab"><b>${esc(r.name)}</b><span>${fmt(r.te)} TE · ${fmt(Math.round(r.te*TE_MM*10)/10)} × ${fmt(hMm)} mm</span></p>`;
     const sc=document.createElement('div'); sc.className='prevscroll';
     const parts=splitRow(r,9999,p.showRest); const c=drawPart(parts[0],hMm,200,comp);
     c.style.width = s.prevFit? '100%' : (parts[0].total*TE_MM*3.2)+'px'; c.style.height='auto';
     sc.appendChild(c); div.appendChild(sc); host.appendChild(div);
   });
-  el.querySelector('#pm').onchange=e=>{ s.prevMode=e.target.value; save(); renderPrev(); };
-  el.querySelector('#pf').onchange=e=>{ s.prevFit=e.target.value==='1'; save(); renderPrev(); };
+  el.querySelectorAll('#pm [data-v]').forEach(b=>b.onclick=()=>{ s.prevMode=b.dataset.v; save(); renderPrev(); });
+  el.querySelectorAll('#pf [data-v]').forEach(b=>b.onclick=()=>{ s.prevFit=b.dataset.v==='1'; save(); renderPrev(); });
 }
 
 /* ============================ PDF-Erzeugung (ohne Bibliothek) ============================ */
@@ -884,55 +1298,66 @@ async function makeLbxsFiles(){
   });
   files.size=size; files.over=over; return files;
 }
-/* ============================ Export / Mehr ============================ */
+/* ============================ Export ============================ */
 function renderExp(){
   const p=P(), s=S.settings, el=document.getElementById('tab-exp');
+  const te = String(TE_MM).replace('.',',');
+  const sumPdf = ()=>`${PAPER[s.paper][2]} · ${s.dpiPdf} dpi`;
+  const sumPng = ()=>`${s.dpiDev} dpi${s.rotate?' · gedreht':''}`;
+  const sumLbx = ()=>s.lbxSize?`${String(s.lbxSize).replace('.',',')} pt fest`:'Schrift automatisch';
+  const opt = (id, sum, body) => `<details class="opt" id="${id}"><summary>${ic('sliders')}Optionen<span class="sv">${sum}</span>${ic('down','cv')}</summary><div class="ob">${body}</div></details>`;
   el.innerHTML=`
-  <div class="card"><h2>PDF zum Ausdrucken</h2>
-    <div class="grid2"><label class="f">Papier<select id="paper">${Object.entries(PAPER).map(([k,v])=>`<option value="${k}" ${s.paper===k?'selected':''}>${v[2]}</option>`).join('')}</select></label>
-    <label class="f">Auflösung<select id="dpiPdf">${[300,600,900].map(d=>`<option ${s.dpiPdf===d?'selected':''} value="${d}">${d} dpi</option>`).join('')}</select></label></div>
-    <p class="muted">Feldhöhe ${fmt(H_PDF)} mm, 1 TE = ${String(TE_MM).replace('.',',')} mm. Reihen, die breiter als das Papier sind, werden zwischen zwei Bauteilen geteilt. Beim Drucken auf „Tatsächliche Größe“ / 100 % stellen.</p>
-    <div class="grid2"><button id="mkPdf">PDF erstellen</button></div><div id="pdfOut" class="muted" style="margin-top:8px"></div></div>
-  <div class="card"><h2>Beschriftungsgerät (Brother P-touch)</h2>
-    <div class="grid2"><label class="f">Auflösung<select id="dpiDev">${[180,360,720].map(d=>`<option ${s.dpiDev===d?'selected':''} value="${d}">${d} dpi</option>`).join('')}</select></label>
-    <label class="f">Bild um 90° drehen<input type="checkbox" id="rot" ${s.rotate?'checked':''}></label></div>
-    <p class="muted">Pro Reihe entsteht ein PNG mit ${fmt(H_DEV)} mm Höhe und der exakten Breite (TE × ${String(TE_MM).replace('.',',')} mm). Über „Teilen“ direkt in die Brother-App / P-touch-Software senden oder speichern.</p>
-    <div class="grid2"><button id="mkPng">PNG teilen / speichern</button></div>
-    <label class="f" style="margin-top:12px">Schriftgröße im Pro Label Tool<select id="lbxSize"><option value="0" ${!s.lbxSize?'selected':''}>automatisch (einheitlich für alle Felder)</option>${[5,6,7,8,8.5].map(v=>`<option value="${v}" ${+s.lbxSize===v?'selected':''}>${String(v).replace('.',',')} pt fest</option>`).join('')}</select></label>
-    <p class="muted" style="margin-top:8px"><b>Für Brother Pro Label Tool:</b> Pro Reihe eine <code>.lbxs</code>-Datei (Patchpanel-Etikett mit einem Feld je Bauteil, Breite = TE × ${String(TE_MM).replace('.',',')} mm), die du direkt in der App öffnest und druckst.</p>
-    <div class="grid2"><button id="mkLbx">.lbxs teilen / speichern</button></div></div>
-  <div class="card"><h2>Datensicherung</h2>
-    <p class="muted">Exportiert Verteiler, Bauteilliste, Räume und Vorlagen als Datei. Beim Einlesen wird zusammengeführt – vorhandene Daten bleiben erhalten.</p>
-    <div class="grid2"><button class="sec" id="expCur">Diesen Verteiler sichern</button><button class="sec" id="expAll">Alles sichern</button><button class="sec" id="impBtn">Datei einlesen</button></div>
-    <input type="file" id="impFile" accept=".json,application/json" hidden></div>`;
-  el.querySelector('#paper').onchange=e=>{ s.paper=e.target.value; save(); };
-  el.querySelector('#dpiPdf').onchange=e=>{ s.dpiPdf=+e.target.value; save(); };
-  el.querySelector('#dpiDev').onchange=e=>{ s.dpiDev=+e.target.value; save(); };
-  el.querySelector('#rot').onchange=e=>{ s.rotate=e.target.checked; save(); };
-  el.querySelector('#mkPdf').onclick=async e=>{
-    const b=e.target; b.disabled=true; b.textContent='Erstelle …';
-    try{ const blob=await makePdfBlob(); const f=new File([blob], safeName(`Beschriftung_${p.name}_${today()}.pdf`), {type:'application/pdf'});
-      const out=el.querySelector('#pdfOut'); const url=URL.createObjectURL(blob);
-      out.innerHTML=`Fertig (${Math.round(blob.size/1024)} kB): <a href="${url}" target="_blank" rel="noopener">PDF öffnen</a> · <a href="#" id="pdfShare">Teilen / Speichern</a>`;
-      out.querySelector('#pdfShare').onclick=ev=>{ ev.preventDefault(); shareOrDownload([f]); };
-    }catch(err){ console.error(err); toast('PDF-Fehler: '+err.message); }
-    b.disabled=false; b.textContent='PDF erstellen';
-  };
-  el.querySelector('#mkPng').onclick=async e=>{
-    const b=e.target; b.disabled=true; b.textContent='Erstelle …';
-    try{ const files=await makePngFiles(); if(!files.length) toast('Keine Felder vorhanden'); else await shareOrDownload(files); }catch(err){ console.error(err); toast('Fehler: '+err.message); }
-    b.disabled=false; b.textContent='PNG teilen / speichern';
-  };
-  el.querySelector('#lbxSize').onchange=e=>{ s.lbxSize=+e.target.value; save(); };
-  el.querySelector('#mkLbx').onclick=async e=>{
-    const b=e.target; b.disabled=true; b.textContent='Erstelle …';
-    try{ const files=await makeLbxsFiles(); if(!files.length) toast('Keine Felder vorhanden'); else { toast('Schriftgröße '+String(files.size).replace('.',',')+' pt'+(files.over?' – '+files.over+' Feld(er) zu voll':'')); await shareOrDownload(files); } }catch(err){ console.error(err); toast('Fehler: '+err.message); }
-    b.disabled=false; b.textContent='.lbxs teilen / speichern';
-  };
+  <div class="card xcard">
+    <div class="xhead"><div class="xi c1">${ic('pdf')}</div><div class="xt"><h3>PDF zum Ausdrucken</h3><span>Originalgröße mit Schnittmarken</span></div></div>
+    <div class="xbody"><button class="block" id="mkPdf">${ic('pdf')}PDF erstellen</button><div id="pdfOut" class="xout"></div></div>
+    ${opt('oPdf', sumPdf(), `<div class="grid2"><label class="f">Papier<select id="paper">${Object.entries(PAPER).map(([k,v])=>`<option value="${k}" ${s.paper===k?'selected':''}>${v[2]}</option>`).join('')}</select></label>
+      <label class="f">Auflösung<select id="dpiPdf">${[300,600,900].map(d=>`<option ${s.dpiPdf===d?'selected':''} value="${d}">${d} dpi</option>`).join('')}</select></label></div>
+      <p class="muted">Feldhöhe ${fmt(H_PDF)} mm, 1 TE = ${te} mm. Reihen, die breiter als das Papier sind, werden zwischen zwei Bauteilen geteilt. Beim Drucken auf „Tatsächliche Größe“ / 100 % stellen.</p>`)}
+  </div>
+
+  <div class="card xcard">
+    <div class="xhead"><div class="xi c3">${ic('tag')}</div><div class="xt"><h3>Brother Pro Label Tool</h3><span>.lbxs je Reihe – Patchpanel-Etikett, ein Feld je Bauteil</span></div></div>
+    <div class="xbody"><button class="block" id="mkLbx">${ic('export')}.lbxs teilen / speichern</button></div>
+    ${opt('oLbx', sumLbx(), `<label class="f">Schriftgröße im Pro Label Tool<select id="lbxSize"><option value="0" ${!s.lbxSize?'selected':''}>automatisch (einheitlich für alle Felder)</option>${[5,6,7,8,8.5].map(v=>`<option value="${v}" ${+s.lbxSize===v?'selected':''}>${String(v).replace('.',',')} pt fest</option>`).join('')}</select></label>
+      <p class="muted">Feldbreite = TE × ${te} mm. Die Datei direkt in der Pro-Label-Tool-App öffnen und drucken.</p>`)}
+  </div>
+
+  <div class="card xcard">
+    <div class="xhead"><div class="xi c2">${ic('image')}</div><div class="xt"><h3>Bild für P-touch</h3><span>PNG je Reihe, ${fmt(H_DEV)} mm hoch</span></div></div>
+    <div class="xbody"><button class="block sec" id="mkPng">${ic('export')}PNG teilen / speichern</button></div>
+    ${opt('oPng', sumPng(), `<div class="grid2"><label class="f">Auflösung<select id="dpiDev">${[180,360,720].map(d=>`<option ${s.dpiDev===d?'selected':''} value="${d}">${d} dpi</option>`).join('')}</select></label>
+      <label class="f row" style="flex:1"><input type="checkbox" id="rot" ${s.rotate?'checked':''}> Bild um 90° drehen</label></div>
+      <p class="muted">Exakte Breite (TE × ${te} mm). Über „Teilen“ in die Brother-App / P-touch-Software senden oder speichern.</p>`)}
+  </div>
+
+  <div class="card xcard">
+    <div class="xhead"><div class="xi c4">${ic('db')}</div><div class="xt"><h3>Datensicherung</h3><span>Diese Beschriftung als Datei sichern</span></div></div>
+    <div class="xbody"><button class="block sec" id="expCur">${ic('export')}Diese Beschriftung sichern</button></div>
+    ${opt('oBak', 'Alles sichern · Einlesen', `<div class="btnrow"><button class="sec" id="expAll">Alles sichern</button><button class="sec" id="impBtn">Datei einlesen</button></div>
+      <p class="muted">Enthält Verteiler, Bauteilliste, Räume und Vorlagen. Beim Einlesen wird zusammengeführt – vorhandene Daten bleiben erhalten.</p>`)}
+  </div>`;
+  // Geöffnete Optionsbereiche merken
+  const openSet = new Set(s.expOpen||[]);
+  el.querySelectorAll('details.opt').forEach(d=>{ if(openSet.has(d.id)) d.open=true;
+    d.ontoggle=()=>{ d.open?openSet.add(d.id):openSet.delete(d.id); s.expOpen=[...openSet]; save(); }; });
+  const setSum=(id,t)=>{ el.querySelector(`#${id} .sv`).textContent=t; };
+  el.querySelector('#paper').onchange=e=>{ s.paper=e.target.value; save(); setSum('oPdf',sumPdf()); };
+  el.querySelector('#dpiPdf').onchange=e=>{ s.dpiPdf=+e.target.value; save(); setSum('oPdf',sumPdf()); };
+  el.querySelector('#dpiDev').onchange=e=>{ s.dpiDev=+e.target.value; save(); setSum('oPng',sumPng()); };
+  el.querySelector('#rot').onchange=e=>{ s.rotate=e.target.checked; save(); setSum('oPng',sumPng()); };
+  el.querySelector('#lbxSize').onchange=e=>{ s.lbxSize=+e.target.value; save(); setSum('oLbx',sumLbx()); };
+  const busy=async(b,label,fn)=>{ const html=b.innerHTML; b.disabled=true; b.textContent='Erstelle …'; try{ await fn(); }catch(err){ console.error(err); toast('Fehler: '+err.message); } b.disabled=false; b.innerHTML=html; };
+  el.querySelector('#mkPdf').onclick=e=>busy(e.currentTarget,'',async()=>{
+    const blob=await makePdfBlob(); const f=new File([blob], safeName(`Beschriftung_${p.name}_${today()}.pdf`), {type:'application/pdf'});
+    const out=el.querySelector('#pdfOut'); const url=URL.createObjectURL(blob);
+    out.innerHTML=`PDF fertig (${Math.round(blob.size/1024)} kB): <a href="${url}" target="_blank" rel="noopener">Öffnen</a> · <a href="#" id="pdfShare">Teilen / Speichern</a>`; out.classList.add('on');
+    out.querySelector('#pdfShare').onclick=ev=>{ ev.preventDefault(); shareOrDownload([f]); };
+  });
+  el.querySelector('#mkPng').onclick=e=>busy(e.currentTarget,'',async()=>{ const files=await makePngFiles(); if(!files.length) toast('Keine Felder vorhanden'); else await shareOrDownload(files); });
+  el.querySelector('#mkLbx').onclick=e=>busy(e.currentTarget,'',async()=>{ const files=await makeLbxsFiles(); if(!files.length) toast('Keine Felder vorhanden'); else { toast('Schriftgröße '+String(files.size).replace('.',',')+' pt'+(files.over?' – '+files.over+' Feld(er) zu voll':'')); await shareOrDownload(files); } });
   el.querySelector('#expCur').onclick=()=>exportData([p]);
   el.querySelector('#expAll').onclick=()=>exportData(S.projects);
-  el.querySelector('#impBtn').onclick=()=>el.querySelector('#impFile').click();
-  el.querySelector('#impFile').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ importData(JSON.parse(await f.text())); }catch(err){ toast('Datei nicht lesbar'); } e.target.value=''; };
+  el.querySelector('#impBtn').onclick=pickImport;
 }
 function exportData(projects){
   const data={app:'verteilerbeschriftung',version:1,exported:new Date().toISOString(),projects,types:S.types,rooms:S.rooms,templates:S.templates};
@@ -948,47 +1373,63 @@ function importData(d){
   (d.rooms||[]).forEach(r=>{ if(!S.rooms.some(x=>x.toLowerCase()===String(r).toLowerCase())) S.rooms.push(r); });
   (d.templates||[]).forEach(t=>{ if(!S.templates.some(x=>x.id===t.id)) S.templates.push(t); });
   if(np) S.cur=S.projects[S.projects.length-1].id;
-  save(); renderAll(); toast(`Eingelesen: ${np} Verteiler`);
+  save(); if(view!=='project') view='archive'; renderAll(); toast(`Eingelesen: ${np} Beschriftung(en)`);
 }
 
+/* ============================ Optionen (Beschriftung) ============================ */
 function renderMore(){
   const p=P(), el=document.getElementById('tab-more');
   el.innerHTML=`
-  <div class="card"><h2>Verteiler „${esc(p.name)}“</h2>
-    <label class="f">Name<input id="pn" value="${esc(p.name)}"></label>
-    <div class="grid2"><label class="f">Nummerierung<select id="sch"><option value="dot" ${p.scheme==='dot'?'selected':''}>F1 → F1.1, F1.2, …</option><option value="pre" ${p.scheme==='pre'?'selected':''}>F1 → 1F1, 1F2, …</option></select></label>
-    <label class="f">Restliche TE als leeres Feld<input type="checkbox" id="rest" ${p.showRest?'checked':''}></label></div>
-    <label class="f" style="margin-top:8px">Schriftgröße: ${S.settings.fontScale} %<input type="range" id="fs" min="70" max="130" step="5" value="${S.settings.fontScale}"></label>
-    <div class="grid2" style="margin-top:10px"><button class="sec" id="dup">Duplizieren</button><button class="danger" id="del">Löschen</button></div></div>
-  <div class="card"><h2>Verwalten</h2><div class="list">
-    <button class="sec" id="mTypes">Bauteilliste bearbeiten <span class="muted">(${S.types.length})</span></button>
-    <button class="sec" id="mRooms">Räume / Bezeichnungen <span class="muted">(${S.rooms.length})</span></button>
-    <button class="sec" id="mTpl">Vorlagen <span class="muted">(${S.templates.length})</span></button></div></div>
-  <div class="card"><h2>App-Version</h2><div class="grid2" style="margin-top:0"><span>Installiert: <b>${APP_VERSION}</b></span><button class="sec" id="chkUpd">Nach Update suchen</button></div>
-    <p class="muted">Deine Verteiler, Bauteile und Vorlagen bleiben beim Update erhalten.</p></div>
-  <p class="muted" style="text-align:center">Daten liegen lokal im Browser dieses Geräts – regelmäßig unter „Export“ sichern.</p>`;
-  el.querySelector('#pn').onchange=e=>{ p.name=e.target.value.trim()||p.name; save(); refreshProjSel(); };
+  <div class="card"><h2>Beschriftung</h2>
+    <div class="grid2"><label class="f" style="flex:1 1 100%">Name<input id="pn" value="${esc(p.name)}"></label></div>
+    <div class="grid2"><label class="f">Nummerierung<select id="sch"><option value="dot" ${p.scheme==='dot'?'selected':''}>F1 → F1.1, F1.2, …</option><option value="pre" ${p.scheme==='pre'?'selected':''}>F1 → 1F1, 1F2, …</option></select></label></div>
+    <label class="f row" style="margin-top:14px"><input type="checkbox" id="rest" ${p.showRest?'checked':''}> Restliche TE als leeres Feld anzeigen</label>
+    <label class="f" style="margin-top:14px"><span id="fsl">Schriftgröße: ${S.settings.fontScale} %</span><input type="range" id="fs" min="70" max="130" step="5" value="${S.settings.fontScale}"></label>
+    <p class="muted" style="margin:12px 0 0">Erstellt ${relDate(p.created)} · zuletzt bearbeitet ${relDate(p.updated)}</p>
+  </div>
+  <div class="menu" style="margin-bottom:14px">
+    <button class="mrow" id="mTypes"><span class="mi">${ic('box')}</span><span class="mt">Bauteilliste</span><span class="cnt">${S.types.length}</span>${ic('right')}</button>
+    <button class="mrow" id="mRooms"><span class="mi">${ic('pin')}</span><span class="mt">Räume / Bezeichnungen</span><span class="cnt">${S.rooms.length}</span>${ic('right')}</button>
+    <button class="mrow" id="mTpl"><span class="mi">${ic('layers')}</span><span class="mt">Vorlagen</span><span class="cnt">${S.templates.length}</span>${ic('right')}</button>
+  </div>
+  <div class="btnrow"><button class="sec" id="dup">${ic('copy')}Duplizieren</button><button class="danger" id="del">${ic('trash')}Löschen</button></div>`;
+  el.querySelector('#pn').onchange=e=>{ p.name=e.target.value.trim()||p.name; save(); renderProjBar(); };
   el.querySelector('#sch').onchange=e=>{ p.scheme=e.target.value; save(); };
   el.querySelector('#rest').onchange=e=>{ p.showRest=e.target.checked; save(); };
-  el.querySelector('#fs').oninput=e=>{ S.settings.fontScale=+e.target.value; e.target.parentNode.firstChild.textContent=`Schriftgröße: ${e.target.value} %`; save(); };
-  el.querySelector('#dup').onclick=()=>{ const c=clone(p); c.id=uid(); c.name+=' (Kopie)'; c.rows.forEach(r=>{r.id=uid(); r.items.forEach(i=>i.uid=uid());}); S.projects.push(c); S.cur=c.id; save(); renderAll(); toast('Dupliziert'); };
-  el.querySelector('#del').onclick=()=>{ if(!confirm(`Verteiler „${p.name}“ endgültig löschen?`)) return; S.projects=S.projects.filter(x=>x.id!==p.id); if(!S.projects.length) S.projects.push(newProject('Verteiler 1')); S.cur=S.projects[0].id; save(); renderAll(); };
-  el.querySelector('#chkUpd').onclick=()=>checkUpdate(true);
+  el.querySelector('#fs').oninput=e=>{ S.settings.fontScale=+e.target.value; el.querySelector('#fsl').textContent=`Schriftgröße: ${e.target.value} %`; save(); };
+  el.querySelector('#dup').onclick=()=>{ const c=duplicateProject(p.id); S.cur=c.id; save(); renderAll(); toast('Kopie geöffnet'); };
+  el.querySelector('#del').onclick=()=>{ if(!confirm(`Beschriftung „${p.name}“ endgültig löschen?`)) return; deleteProject(p.id); toast('Gelöscht'); goBack(); };
   el.querySelector('#mTypes').onclick=dlgTypes; el.querySelector('#mRooms').onclick=dlgRooms; el.querySelector('#mTpl').onclick=dlgTemplates;
 }
 
 /* ============================ Navigation ============================ */
-function renderAll(){ refreshProjSel(); refreshRooms(); renderTab(); }
+const TABS=[['edit','edit','Editor'],['prev','eye','Vorschau'],['exp','export','Export'],['more','gear','Optionen']];
+function renderProjBar(){
+  const p=P(); if(!p) return;
+  const bar=document.getElementById('projBar');
+  bar.innerHTML=appbar(p.name, projMeta(p));
+  bar.querySelector('[data-back]').onclick=goBack;
+}
+function renderAll(){
+  refreshRooms();
+  if(view==='project' && !P()) view='home';
+  document.body.dataset.view=view;
+  if(view==='home') renderHome();
+  else if(view==='archive') renderArchive();
+  else { renderProjBar(); renderTab(); }
+}
 function renderTab(){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='tab-'+tab));
-  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  document.getElementById('tabs').innerHTML = TABS.map(([k,i,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${ic(i)}<span>${l}</span></button>`).join('');
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; renderTab(); window.scrollTo(0,0); });
   ({edit:renderEdit,prev:renderPrev,exp:renderExp,more:renderMore})[tab]();
 }
-document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; renderTab(); window.scrollTo(0,0); });
 
 /* ============================ Start + Update-Prüfung ============================ */
-const APP_VERSION = '1.6.2';   // bei jeder neuen Version hier UND in version.json hochzählen
-load(); renderAll();
+const APP_VERSION = '1.7.0';   // bei jeder neuen Version hier UND in version.json hochzählen
+load();
+try{ history.replaceState({view:'home'},''); }catch(e){}
+renderAll();
 
 const updBanner=document.getElementById('updBanner'), updText=document.getElementById('updText'), updBtn=document.getElementById('updBtn');
 let newVersion=null;
@@ -1021,7 +1462,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
 }
 checkUpdate(false);
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkUpdate(false); });
-window.__test={wrapText,breakWord,hyphenPoints,fitLbxCells,lbxLabelXml,buildLbxs,makeLbxsFiles,cellsFromRow,rowsFromPhoto,dlgPhoto,S:()=>S,makePdfBlob,makePngFiles,compute,drawPart,splitRow};
+window.__test={wrapText,breakWord,hyphenPoints,fitLbxCells,lbxLabelXml,buildLbxs,makeLbxsFiles,cellsFromRow,rowsFromPhoto,dlgPhoto,dlgNew,go,S:()=>S,makePdfBlob,makePngFiles,compute,drawPart,splitRow};
 </script>
 </body>
 </html>

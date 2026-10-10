@@ -4,6 +4,9 @@ Web-App (PWA) zum Erstellen von Beschriftungsstreifen für Elektro-Verteiler dir
 
 ## Funktionen
 
+- **Startseite** mit „Neue Beschriftung“ (leer, aus Reihen-Vorlagen, als Kopie aus dem Archiv oder per Foto), „Zuletzt bearbeitet“ und Verwaltung (Bauteilliste, Räume, Vorlagen, Datensicherung, Update)
+- **Archiv** aller Beschriftungen mit Suche, Sortierung (zuletzt bearbeitet / Name), Duplizieren und Löschen
+- Beschriftung bearbeiten in vier Bereichen: Editor, Vorschau, Export, Optionen; Export-Einstellungen in Aufklappmenüs
 - Reihen mit beliebiger TE-Zahl, Bauteile aus einer erweiterbaren Liste oder frei angelegt
 - Automatische Nummerierung: FI = `F1`, Sicherungen `F1.1`, `F1.2` … (umschaltbar auf `1F1`, `1F2` …)
 - Geräte mit Kennbuchstaben (`C1 Schaltaktor`, `D4 Dimmaktor` …)
@@ -13,7 +16,7 @@ Web-App (PWA) zum Erstellen von Beschriftungsstreifen für Elektro-Verteiler dir
 - **Geräte-Export** (Brother P-touch): PNG je Reihe, 18 mm hoch, wählbare Auflösung, „Teilen“ in die Drucker-App
 - **Foto → Reihen:** Verteilerfoto hochladen, Reihen und Bauteile (mit TE-Breiten) werden per Claude-API vorgeschlagen; benötigt eigenen Anthropic-API-Schlüssel, der nur lokal im Browser gespeichert wird. Das Ergebnis muss geprüft werden.
 - Datensicherung als JSON (Verteiler, Bauteilliste, Räume, Vorlagen) mit Zusammenführen beim Einlesen
-- Update-Anzeige: Hinweis auf neue Version mit Bestätigung, manuelle Prüfung unter „Mehr“
+- Update-Anzeige: Hinweis auf neue Version mit Bestätigung, manuelle Prüfung auf der Startseite
 
 ## Maße
 
@@ -49,7 +52,7 @@ Beim Drucken des PDFs unbedingt **„Tatsächliche Größe“ / 100 %** wählen.
 2. `APP_VERSION` in `index.html` **und** `version.json` auf dieselbe neue Nummer setzen (z. B. `1.0.1`).
 3. Committen und pushen.
 
-Die App prüft beim Start und beim Zurückkehren in die App, ob `version.json` eine neuere Version meldet, und zeigt dann „Neue Version verfügbar – Jetzt aktualisieren“. Manuell geht es unter **Mehr → Nach Update suchen**. Das Update löscht nur den App-Cache; Verteiler, Bauteile und Vorlagen bleiben erhalten.
+Die App prüft beim Start und beim Zurückkehren in die App, ob `version.json` eine neuere Version meldet, und zeigt dann „Neue Version verfügbar – Jetzt aktualisieren“. Manuell geht es auf der Startseite unter **App-Version → Nach Update suchen**. Das Update löscht nur den App-Cache; Verteiler, Bauteile und Vorlagen bleiben erhalten.
 
 ## Dateien
 
@@ -64,5 +67,5 @@ Die App prüft beim Start und beim Zurückkehren in die App, ob `version.json` e
 
 ## Hinweise
 
-- Daten liegen lokal im Browser des Geräts (localStorage) – regelmäßig über „Export → Datensicherung“ sichern.
+- Daten liegen lokal im Browser des Geräts (localStorage) – regelmäßig über die Startseite „Datensicherung“ oder „Export → Datensicherung“ sichern.
 - Ein Direktdruck per Bluetooth wird nicht unterstützt; der Export erfolgt als PNG zum Teilen in die Brother-App.
