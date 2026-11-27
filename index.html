@@ -1287,7 +1287,7 @@ function fitLbxCells(cells, fixed){
 }
 async function makeLbxsFiles(){
   const p=P(), comp=compute(p), files=[], sets=[];
-  for(const r of p.rows){ if(!r.items.length) continue; const cells=cellsFromRow(r,comp,p.showRest); if(cells.length<=50) sets.push({r,cells}); }
+  for(const r of p.rows){ if(!r.items.length) continue; const cells=cellsFromRow(r,comp,p.showRest && !!S.settings.lbxRest); /* Etikett nur so lang wie die belegten TE, Rest nur auf Wunsch */ if(cells.length<=50) sets.push({r,cells}); }
   const fixed=Number(S.settings.lbxSize)||0;
   // einheitliche Größe über alle Reihen: kleinste passende Größe aller Reihen
   let size = fixed || Math.min(...sets.map(x=>fitLbxCells(x.cells,0).size), 8.5);
@@ -1304,7 +1304,7 @@ function renderExp(){
   const te = String(TE_MM).replace('.',',');
   const sumPdf = ()=>`${PAPER[s.paper][2]} · ${s.dpiPdf} dpi`;
   const sumPng = ()=>`${s.dpiDev} dpi${s.rotate?' · gedreht':''}`;
-  const sumLbx = ()=>s.lbxSize?`${String(s.lbxSize).replace('.',',')} pt fest`:'Schrift automatisch';
+  const sumLbx = ()=>(s.lbxSize?`${String(s.lbxSize).replace('.',',')} pt fest`:'Schrift automatisch')+(s.lbxRest?' · mit Rest-TE':' · nur belegte TE');
   const opt = (id, sum, body) => `<details class="opt" id="${id}"><summary>${ic('sliders')}Optionen<span class="sv">${sum}</span>${ic('down','cv')}</summary><div class="ob">${body}</div></details>`;
   el.innerHTML=`
   <div class="card xcard">
@@ -1319,7 +1319,8 @@ function renderExp(){
     <div class="xhead"><div class="xi c3">${ic('tag')}</div><div class="xt"><h3>Brother Pro Label Tool</h3><span>.lbxs je Reihe – Patchpanel-Etikett, ein Feld je Bauteil</span></div></div>
     <div class="xbody"><button class="block" id="mkLbx">${ic('export')}.lbxs teilen / speichern</button></div>
     ${opt('oLbx', sumLbx(), `<label class="f">Schriftgröße im Pro Label Tool<select id="lbxSize"><option value="0" ${!s.lbxSize?'selected':''}>automatisch (einheitlich für alle Felder)</option>${[5,6,7,8,8.5].map(v=>`<option value="${v}" ${+s.lbxSize===v?'selected':''}>${String(v).replace('.',',')} pt fest</option>`).join('')}</select></label>
-      <p class="muted">Feldbreite = TE × ${te} mm. Die Datei direkt in der Pro-Label-Tool-App öffnen und drucken.</p>`)}
+      <label class="f row" style="margin-top:14px"><input type="checkbox" id="lbxRest" ${s.lbxRest?'checked':''}> Freie Rest-TE als Leerfeld mitdrucken</label>
+      <p class="muted">Standard: Das Etikett ist nur so lang wie die belegten TE der Reihe (z. B. 5 TE belegt → 5 × ${te} mm). Feldbreite = TE × ${te} mm. Die Datei direkt in der Pro-Label-Tool-App öffnen und drucken.</p>`)}
   </div>
 
   <div class="card xcard">
@@ -1346,6 +1347,7 @@ function renderExp(){
   el.querySelector('#dpiDev').onchange=e=>{ s.dpiDev=+e.target.value; save(); setSum('oPng',sumPng()); };
   el.querySelector('#rot').onchange=e=>{ s.rotate=e.target.checked; save(); setSum('oPng',sumPng()); };
   el.querySelector('#lbxSize').onchange=e=>{ s.lbxSize=+e.target.value; save(); setSum('oLbx',sumLbx()); };
+  el.querySelector('#lbxRest').onchange=e=>{ s.lbxRest=e.target.checked; save(); setSum('oLbx',sumLbx()); };
   const busy=async(b,label,fn)=>{ const html=b.innerHTML; b.disabled=true; b.textContent='Erstelle …'; try{ await fn(); }catch(err){ console.error(err); toast('Fehler: '+err.message); } b.disabled=false; b.innerHTML=html; };
   el.querySelector('#mkPdf').onclick=e=>busy(e.currentTarget,'',async()=>{
     const blob=await makePdfBlob(); const f=new File([blob], safeName(`Beschriftung_${p.name}_${today()}.pdf`), {type:'application/pdf'});
@@ -1426,7 +1428,7 @@ function renderTab(){
 }
 
 /* ============================ Start + Update-Prüfung ============================ */
-const APP_VERSION = '1.7.0';   // bei jeder neuen Version hier UND in version.json hochzählen
+const APP_VERSION = '1.7.1';   // bei jeder neuen Version hier UND in version.json hochzählen
 load();
 try{ history.replaceState({view:'home'},''); }catch(e){}
 renderAll();
